@@ -1,623 +1,498 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es" class="dark">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Sandra González - Taxi VIP Móvil 76</title>
+    <title>Sandra González | Taxi VIP Móvil 76</title>
     
-    <meta name="theme-color" content="#FFC700">
-    <meta name="apple-mobile-web-app-capable" content="yes">
+    <!-- PWA primary colors & theme -->
+    <meta name="theme-color" content="#0b0f19">
+    <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="apple-mobile-web-app-title" content="Sandra Taxi VIP">
-    
-    <!-- Embedded PWA Manifest -->
-    <link rel="manifest" href="data:application/manifest+json;utf8,%7B%22name%22%3A%22Sandra%20Gonz%C3%A1lez%20-%20Taxi%20VIP%20M%C3%B3vil%2076%22%2C%22short_name%22%3A%22Sandra%20Taxi%22%2C%22description%22%3A%22Tarjeta%20Digital%20y%20Centro%20de%20Pagos%20Taxi%20VIP%20M%C3%B3vil%2076%22%2C%22start_url%22%3A%22.%2F%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%23121212%22%2C%22theme_color%22%3A%22%23FFC700%22%2C%22icons%22%3A%5B%7B%22src%22%3A%22data%3Aimage%2Fsvg%2Bxml%3Cutf8%2C%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%20512%20512'%3E%3Crect%20width%3D'512'%20height%3D'512'%20rx%3D'100'%20fill%3D'%23121212'%2F%3E%3Ccircle%20cx%3D'256'%20cy%3D'256'%20r%3D'180'%20fill%3D'%23FFC700'%2F%3E%3Cpath%20d%3D'M160%20220%20h60%20v40%20h-60%20z%20M230%20220%20h60%20v40%20h-60%20z%20M300%20220%20h60%20v40%20h-60%20z%20M195%20260%20h60%20v40%20h-60%20z%20M265%20260%20h60%20v40%20h-60%20z'%20fill%3D'%23121212'%2F%3E%3C%2Fsvg%3E%22%2C%22sizes%22%3A%22192x192%20512x512%22%2C%22type%22%3A%22image%2Fsvg%2Bxml%22%7D%5D%7D">
 
-    <!-- Tailwind CSS & FontAwesome -->
+    <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    
     <script>
         tailwind.config = {
+            darkMode: 'class',
             theme: {
                 extend: {
                     colors: {
                         taxiyellow: {
-                            400: '#FFDF00',
-                            500: '#FFC700',
-                            600: '#E5A900'
+                            400: '#facc15',
+                            500: '#eab308',
+                            600: '#ca8a04',
                         },
                         taxidark: {
-                            900: '#121212',
-                            800: '#1C1C1E',
-                            700: '#2C2C2E',
-                            600: '#3A3A3C'
+                            950: '#070a11',
+                            900: '#0b0f19',
+                            800: '#151c2e',
+                            700: '#1e293b'
                         }
                     },
-                    fontFamily: {
-                        sans: ['Plus Jakarta Sans', 'sans-serif']
+                    animation: {
+                        'pulse-slow': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'bounce-short': 'bounce 1s infinite'
                     }
                 }
             }
         }
     </script>
-    
+
+    <!-- FontAwesome Icons & Google Fonts -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
     <style>
         body {
-            background-color: #080808;
-            color: #ffffff;
             font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #070a11;
+            color: #f8fafc;
+            user-select: none;
             -webkit-tap-highlight-color: transparent;
         }
-        
-        .taxi-glow {
-            box-shadow: 0 0 30px rgba(255, 199, 0, 0.3);
+
+        .glass-card {
+            background: rgba(21, 28, 46, 0.75);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
         }
 
         .btn-bounce:active {
             transform: scale(0.96);
         }
 
-        @keyframes pulse-green {
-            0%, 100% { opacity: 1; transform: scale(1); }
-            50% { opacity: 0.5; transform: scale(1.15); }
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 4px;
         }
-        .pulse-online {
-            animation: pulse-green 2s infinite ease-in-out;
+        ::-webkit-scrollbar-track {
+            background: #070a11;
         }
-
-        .modal-enter {
-            opacity: 0;
-            transform: translateY(20px) scale(0.95);
-        }
-        .modal-active {
-            opacity: 1;
-            transform: translateY(0) scale(1);
-            transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+        ::-webkit-scrollbar-thumb {
+            background: #1e293b;
+            border-radius: 4px;
         }
     </style>
 </head>
-<body class="min-h-screen flex justify-center items-center p-0 sm:p-4 bg-black">
+<body class="min-h-screen flex items-center justify-center p-2 sm:p-4 bg-taxidark-950 text-slate-100 antialiased selection:bg-taxiyellow-500 selection:text-black">
 
-    <div class="w-full max-w-md bg-taxidark-900 min-h-screen sm:min-h-[850px] sm:rounded-3xl shadow-2xl flex flex-col justify-between overflow-hidden relative border border-taxidark-700/50">
-        
-        <!-- PWA INSTALLATION BANNER SUPERIOR -->
-        <div id="pwaInstallBanner" class="hidden bg-gradient-to-r from-taxiyellow-500 to-yellow-400 text-black p-3 px-4 flex items-center justify-between shadow-lg border-b border-black/10">
-            <div class="flex items-center space-x-2.5">
-                <div class="w-8 h-8 rounded-lg bg-black text-taxiyellow-400 flex items-center justify-center font-black text-sm">
-                    <i class="fa-solid fa-taxi"></i>
-                </div>
-                <div>
-                    <p class="text-xs font-black leading-tight">Instalar App Sandra Taxi</p>
-                    <p class="text-[10px] font-bold text-black/80">Acceso rápido desde tu pantalla</p>
-                </div>
-            </div>
-            <button onclick="triggerPwaInstall()" class="bg-black hover:bg-taxidark-800 text-taxiyellow-400 px-3 py-1.5 rounded-xl text-xs font-black shadow transition-all btn-bounce">
-                Instalar
-            </button>
-        </div>
+    <!-- MAIN CARD CONTAINER -->
+    <div class="w-full max-w-md bg-taxidark-900 rounded-3xl shadow-2xl border border-slate-800/80 overflow-hidden flex flex-col min-h-[92vh] relative pb-28">
 
-        <!-- HEADER SECTION -->
-        <div class="relative bg-gradient-to-b from-taxidark-800 to-taxidark-900 p-6 pt-7 pb-4 border-b border-taxidark-700/40">
-            <!-- Yellow Top Stripe -->
-            <div class="absolute top-0 left-0 right-0 h-2 bg-gradient-to-r from-taxiyellow-500 via-yellow-300 to-taxiyellow-500"></div>
+        <!-- HEADER BANNER WITH TAXI MOTIF -->
+        <div class="relative h-32 bg-gradient-to-r from-yellow-500 via-amber-500 to-yellow-600 flex items-center justify-center overflow-hidden">
+            <!-- Taxi Pattern Background Overlay -->
+            <div class="absolute inset-0 opacity-15 bg-[radial-gradient(#000_1px,transparent_1px)] [background-size:16px_16px]"></div>
             
-            <!-- Driver Bar Status & Plate -->
-            <div class="flex items-center justify-between mb-5">
-                <div class="flex items-center space-x-2 bg-taxidark-700/80 px-3 py-1.5 rounded-full border border-taxiyellow-500/30">
-                    <span class="w-2.5 h-2.5 rounded-full bg-green-500 pulse-online"></span>
-                    <span class="text-[11px] font-bold text-gray-200 tracking-wide uppercase">Taxi Disponible</span>
-                </div>
-                
-                <div class="bg-taxiyellow-500 text-black px-3.5 py-1 rounded-lg font-black text-xs tracking-wider shadow-md border border-black/20 flex items-center space-x-1.5">
-                    <i class="fa-solid fa-car text-xs"></i>
-                    <span id="driverPlate">Móvil 76</span>
-                </div>
+            <!-- Checkered Taxi Stripe Bottom -->
+            <div class="absolute bottom-0 inset-x-0 h-3 bg-black/20 flex">
+                <div class="h-full w-full bg-[repeating-linear-gradient(45deg,#000,#000_10px,#fff_10px,#fff_20px)] opacity-30"></div>
             </div>
 
-            <!-- Profile Photo & Driver Info -->
-            <div class="flex flex-col items-center text-center">
-                <div class="relative mb-3">
-                    <div class="w-36 h-36 sm:w-40 sm:h-40 rounded-full overflow-hidden border-4 border-taxiyellow-500 taxi-glow shadow-2xl bg-taxidark-700 flex items-center justify-center">
-                        <img id="driverPhoto" src="./assets/img/sandra.jpeg" alt="Sandra González - Taxista VIP" class="w-full h-full object-cover">
-                    </div>
-                    <div class="absolute bottom-1 right-1 bg-taxiyellow-500 text-black p-2.5 rounded-full shadow-lg border-2 border-taxidark-900">
-                        <i class="fa-solid fa-taxi text-sm"></i>
-                    </div>
-                </div>
-
-                <h1 id="driverName" class="text-2xl font-extrabold text-white tracking-tight">Sandra González</h1>
-                <p id="driverTitle" class="text-xs font-semibold text-taxiyellow-400 mt-0.5">Conductora Profesional VIP • Servicio Urbano e Intermunicipal</p>
-                
-                <!-- Rating and Safety Badges -->
-                <div class="flex items-center space-x-3 mt-3 bg-taxidark-800/90 px-4 py-2 rounded-xl border border-taxidark-700 text-xs">
-                    <div class="flex items-center text-yellow-400 font-bold">
-                        <i class="fa-solid fa-star mr-1"></i>
-                        <span>4.9</span>
-                        <span class="text-gray-400 font-normal ml-1">(540+ viajes)</span>
-                    </div>
-                    <span class="text-taxidark-600">|</span>
-                    <div class="text-gray-300 font-semibold flex items-center">
-                        <i class="fa-solid fa-shield-halved text-taxiyellow-500 mr-1"></i> Seguro
-                    </div>
-                </div>
+            <!-- Top Status Badges -->
+            <div class="absolute top-3 left-4 right-4 flex justify-between items-center text-xs font-bold text-slate-900 z-10">
+                <span class="bg-black/80 text-taxiyellow-400 px-3 py-1 rounded-full border border-taxiyellow-500/40 shadow-sm flex items-center gap-1.5">
+                    <i class="fa-solid fa-taxi text-[10px]"></i>
+                    Móvil 76
+                </span>
+                <span class="bg-emerald-500 text-slate-950 font-extrabold px-3 py-1 rounded-full shadow-sm flex items-center gap-1.5 animate-pulse">
+                    <span class="w-2 h-2 rounded-full bg-slate-950"></span>
+                    Disponible 24/7
+                </span>
             </div>
         </div>
 
-        <div class="p-5 space-y-4 flex-1 overflow-y-auto">
-            
-            <!-- CENTRO DE PAGOS BUTTON -->
-            <button onclick="openPaymentModal()" class="w-full bg-gradient-to-r from-taxiyellow-500 via-yellow-400 to-taxiyellow-500 text-black font-extrabold py-4 px-5 rounded-2xl shadow-xl taxi-glow flex items-center justify-between group btn-bounce hover:brightness-105 transition-all">
+        <!-- PROFILE PHOTO & MAIN DETAILS -->
+        <div class="px-5 pb-3 text-center relative -mt-16 z-20">
+            <!-- Avatar Frame -->
+            <div class="relative inline-block">
+                <div class="w-32 h-32 sm:w-36 sm:h-36 rounded-full p-1.5 bg-gradient-to-b from-taxiyellow-400 via-amber-500 to-yellow-600 shadow-xl shadow-amber-500/20 mx-auto">
+                    <img src="./assets/img/sandra.jpeg" 
+                         alt="Sandra González" 
+                         class="w-full h-full object-cover rounded-full border-2 border-taxidark-900 shadow-inner"
+                         onerror="this.onerror=null; this.src='https://placehold.co/300x300/1e293b/facc15?text=Sandra+González'">
+                </div>
+                <!-- Verified Badge -->
+                <div class="absolute bottom-1 right-1 bg-taxiyellow-400 text-slate-950 w-8 h-8 rounded-full border-2 border-taxidark-900 flex items-center justify-center text-sm shadow-md" title="Conductora Verificada">
+                    <i class="fa-solid fa-shield-halved"></i>
+                </div>
+            </div>
+
+            <h1 class="text-2xl font-black text-white mt-3 tracking-tight flex items-center justify-center gap-2">
+                Sandra González
+                <i class="fa-solid fa-circle-check text-taxiyellow-400 text-lg"></i>
+            </h1>
+            <p class="text-xs font-semibold text-slate-400 uppercase tracking-wider mt-0.5">
+                Servicio de Taxi VIP & Ejecutivo
+            </p>
+            <p class="text-xs text-slate-500 mt-1 flex items-center justify-center gap-1">
+                <i class="fa-solid fa-location-dot text-red-400 text-[10px]"></i>
+                Barbosa, Santander y Alrededores
+            </p>
+        </div>
+
+        <!-- MAIN CONTENT AREA -->
+        <div class="px-5 space-y-4 flex-1">
+
+            <!-- BOTONES PRINCIPALES DESTACADOS (LLAMAR & WHATSAPP) -->
+            <div class="grid grid-cols-2 gap-3">
+                <!-- Botón Llamar -->
+                <a id="btnCall" href="tel:3115478513" 
+                   class="bg-gradient-to-br from-emerald-600 via-green-600 to-emerald-700 hover:brightness-110 text-white p-4 rounded-2xl shadow-lg shadow-emerald-950/60 flex flex-col items-center justify-center text-center space-y-2 transition-all btn-bounce border border-emerald-400/40 relative overflow-hidden group">
+                    <div class="w-12 h-12 rounded-2xl bg-white/20 flex items-center justify-center text-white text-xl shadow-inner group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-phone animate-bounce-short"></i>
+                    </div>
+                    <div>
+                        <span class="block text-[10px] text-emerald-100 uppercase tracking-widest font-black">Solicitar Servivio</span>
+                        <span class="text-base font-black leading-tight">Llamar Ahora</span>
+                    </div>
+                </a>
+
+                <!-- Botón WhatsApp -->
+                <a id="btnWhatsapp" href="https://wa.me/573115478513?text=Hola%20Sandra,%20necesito%20un%20servicio%20de%20taxi" target="_blank" 
+                   class="bg-gradient-to-br from-teal-500 via-emerald-600 to-teal-700 hover:brightness-110 text-white p-4 rounded-2xl shadow-lg shadow-teal-950/60 flex flex-col items-center justify-center text-center space-y-2 transition-all btn-bounce border border-teal-300/40 relative overflow-hidden group">
+                    <div class="w-12 h-12 rounded-2xl bg-white/20 flex items-center justify-center text-white text-2xl shadow-inner group-hover:scale-110 transition-transform">
+                        <i class="fa-brands fa-whatsapp"></i>
+                    </div>
+                    <div>
+                        <span class="block text-[10px] text-teal-100 uppercase tracking-widest font-black">Solicitar Servivio</span>
+                        <span class="text-base font-black leading-tight">WhatsApp</span>
+                    </div>
+                </a>
+            </div>
+
+            <!-- BOTÓN SECUNDARIO: CENTRO DE PAGOS -->
+            <button onclick="openPaymentModal()" 
+                    class="w-full bg-slate-800/80 hover:bg-slate-800 border border-slate-700/70 hover:border-taxiyellow-500/50 text-slate-200 font-bold py-3 px-4 rounded-2xl shadow-md flex items-center justify-between group btn-bounce transition-all">
                 <div class="flex items-center space-x-3">
-                    <div class="w-10 h-10 rounded-xl bg-black/10 flex items-center justify-center text-black">
-                        <i class="fa-solid fa-wallet text-xl"></i>
+                    <div class="w-9 h-9 rounded-xl bg-taxiyellow-500/15 text-taxiyellow-400 flex items-center justify-center border border-taxiyellow-500/20">
+                        <i class="fa-solid fa-wallet text-sm"></i>
                     </div>
                     <div class="text-left">
-                        <span class="block text-[10px] uppercase font-extrabold tracking-wider text-black/70">Centro de Pagos Digital</span>
-                        <span class="text-lg font-black leading-none">Pagar Carrera Ahora</span>
+                        <span class="block text-[10px] uppercase font-bold text-slate-400">Medios Digitales</span>
+                        <span class="text-sm font-extrabold text-white">Pagar Carrera</span>
                     </div>
                 </div>
-                <div class="bg-black text-taxiyellow-400 rounded-full w-8 h-8 flex items-center justify-center group-hover:translate-x-1 transition-transform">
-                    <i class="fa-solid fa-chevron-right text-sm"></i>
+                <div class="text-taxiyellow-400 bg-slate-900 border border-slate-700 rounded-xl px-2.5 py-1 text-xs font-bold flex items-center space-x-1 group-hover:border-taxiyellow-500/50 transition-colors">
+                    <span>Nequi / Bre</span>
+                    <i class="fa-solid fa-chevron-right text-[10px]"></i>
                 </div>
             </button>
 
-            <!-- DIRECT CONTACT ACTIONS (Llamar | WhatsApp) -->
-            <div class="grid grid-cols-2 gap-3">
-                <a id="btnCall" href="tel:3115478513" class="bg-taxidark-800 hover:bg-taxidark-700 border border-taxidark-700 p-3.5 rounded-2xl flex items-center space-x-3 transition-colors btn-bounce">
-                    <div class="w-9 h-9 rounded-xl bg-green-500/10 text-green-400 flex items-center justify-center">
-                        <i class="fa-solid fa-phone text-base"></i>
+            <!-- SERVICIOS OFRECIDOS -->
+            <div class="glass-card p-4 rounded-2xl border border-slate-800/80 space-y-2.5">
+                <h3 class="text-xs font-bold uppercase tracking-wider text-taxiyellow-400 flex items-center gap-2">
+                    <i class="fa-solid fa-star"></i>
+                    Servicios Destacados
+                </h3>
+                <div class="grid grid-cols-2 gap-2 text-xs font-semibold text-slate-300">
+                    <div class="flex items-center gap-2 bg-slate-900/60 p-2 rounded-xl border border-slate-800">
+                        <i class="fa-solid fa-city text-taxiyellow-400 text-sm"></i>
+                        <span>Viajes Urbanos</span>
                     </div>
-                    <div>
-                        <span class="block text-[10px] text-gray-400 font-semibold uppercase">Llamada Rápida</span>
-                        <span class="text-sm font-bold text-white">Llamar Ahora</span>
+                    <div class="flex items-center gap-2 bg-slate-900/60 p-2 rounded-xl border border-slate-800">
+                        <i class="fa-solid fa-route text-taxiyellow-400 text-sm"></i>
+                        <span>Intermunicipales</span>
                     </div>
+                    <div class="flex items-center gap-2 bg-slate-900/60 p-2 rounded-xl border border-slate-800">
+                        <i class="fa-solid fa-plane-departure text-taxiyellow-400 text-sm"></i>
+                        <span>Aeropuerto</span>
+                    </div>
+                    <div class="flex items-center gap-2 bg-slate-900/60 p-2 rounded-xl border border-slate-800">
+                        <i class="fa-solid fa-box text-taxiyellow-400 text-sm"></i>
+                        <span>Encomiendas</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ENLACES REDES SOCIALES DEBAJO DEL CONTENIDO -->
+            <div class="flex items-center justify-center space-x-4 pt-1">
+                <a href="https://instagram.com" target="_blank" rel="noopener" 
+                   class="w-10 h-10 rounded-full bg-gradient-to-tr from-yellow-500 via-rose-500 to-purple-600 flex items-center justify-center text-white text-lg shadow-md hover:scale-110 transition-transform" 
+                   title="Instagram">
+                    <i class="fa-brands fa-instagram"></i>
                 </a>
-
-                <a id="btnWhatsapp" href="https://wa.me/573115478513?text=Hola%20Sandra,%20necesito%20un%20servicio%20de%20taxi" target="_blank" class="bg-taxidark-800 hover:bg-taxidark-700 border border-taxidark-700 p-3.5 rounded-2xl flex items-center space-x-3 transition-colors btn-bounce">
-                    <div class="w-9 h-9 rounded-xl bg-emerald-500/10 text-emerald-400 flex items-center justify-center">
-                        <i class="fa-brands fa-whatsapp text-lg"></i>
-                    </div>
-                    <div>
-                        <span class="block text-[10px] text-gray-400 font-semibold uppercase">Pedir por Chat</span>
-                        <span class="text-sm font-bold text-white">WhatsApp</span>
-                    </div>
+                <a href="https://facebook.com" target="_blank" rel="noopener" 
+                   class="w-10 h-10 rounded-full bg-amber-500 flex items-center justify-center text-slate-950 text-lg font-bold shadow-md hover:scale-110 transition-transform" 
+                   title="Sitio Web">
+                    <i class="fa-solid fa-globe"></i>
                 </a>
             </div>
 
-            <!-- SERVICES OFFERED -->
-            <div class="bg-taxidark-800/60 border border-taxidark-700/60 rounded-2xl p-4 space-y-3">
-                <h2 class="text-xs font-bold text-gray-400 uppercase tracking-wider flex items-center justify-between">
-                    <span>Servicios Disponibles</span>
-                    <i class="fa-solid fa-circle-info text-taxiyellow-500"></i>
-                </h2>
-                
-                <div class="grid grid-cols-2 gap-2 text-xs">
-                    <div class="bg-taxidark-900/80 p-2.5 rounded-xl border border-taxidark-700/40 flex items-center space-x-2">
-                        <i class="fa-solid fa-city text-taxiyellow-500"></i>
-                        <span class="font-medium text-gray-200">Carreras Urbanas</span>
-                    </div>
-                    <div class="bg-taxidark-900/80 p-2.5 rounded-xl border border-taxidark-700/40 flex items-center space-x-2">
-                        <i class="fa-solid fa-plane text-taxiyellow-500"></i>
-                        <span class="font-medium text-gray-200">Aeropuerto / Viajes</span>
-                    </div>
-                    <div class="bg-taxidark-900/80 p-2.5 rounded-xl border border-taxidark-700/40 flex items-center space-x-2">
-                        <i class="fa-solid fa-clock text-taxiyellow-500"></i>
-                        <span class="font-medium text-gray-200">Servicio por Horas</span>
-                    </div>
-                    <div class="bg-taxidark-900/80 p-2.5 rounded-xl border border-taxidark-700/40 flex items-center space-x-2">
-                        <i class="fa-solid fa-box text-taxiyellow-500"></i>
-                        <span class="font-medium text-gray-200">Envíos Express</span>
-                    </div>
-                </div>
-            </div>
-
-            <div class="pt-2 space-y-4">
-                <!-- Redes Sociales Flotantes -->
-                <div class="flex items-center justify-center space-x-3">
-                    <a href="https://instagram.com" target="_blank" rel="noopener" aria-label="Instagram" class="w-10 h-10 rounded-full bg-gradient-to-tr from-amber-500 via-rose-500 to-purple-600 text-white flex items-center justify-center text-lg shadow-lg hover:scale-110 transition-transform btn-bounce">
-                        <i class="fa-brands fa-instagram"></i>
-                    </a>
-                    <button onclick="shareApp()" aria-label="Sitio Web" class="w-10 h-10 rounded-full bg-taxiyellow-500 text-black flex items-center justify-center text-lg shadow-lg hover:scale-110 transition-transform btn-bounce">
-                        <i class="fa-solid fa-globe"></i>
-                    </button>
-                </div>
-
-                <!-- TRES BOTONES DE ACCIÓN INFERIOR -->
-                <div class="grid grid-cols-3 gap-2.5">
-                    <!-- 1. Guardar contacto -->
-                    <button onclick="downloadVCard()" class="bg-taxidark-800 hover:bg-taxidark-700/90 border border-taxidark-700/80 rounded-2xl py-3 px-2 flex flex-col items-center justify-center transition-all btn-bounce shadow-md group">
-                        <i class="fa-solid fa-user-plus text-base text-gray-200 mb-1.5 group-hover:scale-110 transition-transform"></i>
-                        <span class="text-[11px] font-bold text-gray-200 tracking-tight text-center">Guardar contacto</span>
-                    </button>
-
-                    <!-- 2. Instalar App -->
-                    <button onclick="triggerPwaInstall()" class="bg-taxidark-800 hover:bg-taxidark-700/90 border border-taxidark-700/80 rounded-2xl py-3 px-2 flex flex-col items-center justify-center transition-all btn-bounce shadow-md group">
-                        <i class="fa-solid fa-download text-base text-gray-200 mb-1.5 group-hover:scale-110 transition-transform"></i>
-                        <span class="text-[11px] font-bold text-gray-200 tracking-tight text-center">Instalar App</span>
-                    </button>
-
-                    <!-- 3. Compartir -->
-                    <button onclick="shareApp()" class="bg-taxidark-800 hover:bg-taxidark-700/90 border border-taxidark-700/80 rounded-2xl py-3 px-2 flex flex-col items-center justify-center transition-all btn-bounce shadow-md group">
-                        <i class="fa-solid fa-border-all text-base text-gray-200 mb-1.5 group-hover:scale-110 transition-transform"></i>
-                        <span class="text-[11px] font-bold text-gray-200 tracking-tight text-center">Compartir</span>
-                    </button>
-                </div>
-            </div>
         </div>
 
-        <!-- FOOTER -->
-        <div class="bg-taxidark-800 border-t border-taxidark-700/50 p-4 text-center">
-            <p class="text-xs text-gray-400">
-                <span class="font-bold text-white">Sandra González</span> • Taxi Oficial VIP Móvil 76
-            </p>
-            <p class="text-[10px] text-gray-500 mt-0.5">Aplicación PWA • Pagos Directos sin Comisiones</p>
+        <!-- BOTTOM BAR FIXA - LOS TRES BOTONES DE ABAJO (Guardar Contacto | Instalar App | Compartir) -->
+        <div class="absolute bottom-0 inset-x-0 bg-taxidark-900/95 backdrop-blur-md border-t border-slate-800/80 p-3 z-30">
+            <div class="grid grid-cols-3 gap-2">
+
+                <!-- BOTÓN 1: GUARDAR CONTACTO -->
+                <button onclick="guardarContacto()" 
+                        class="bg-slate-800/90 hover:bg-slate-800 border border-slate-700 hover:border-taxiyellow-500/60 text-white py-2.5 px-2 rounded-2xl flex flex-col items-center justify-center text-center space-y-1 btn-bounce transition-all shadow-md group">
+                    <i class="fa-solid fa-user-plus text-taxiyellow-400 text-base group-hover:scale-110 transition-transform"></i>
+                    <span class="text-[11px] font-bold leading-tight text-slate-200">Guardar contacto</span>
+                </button>
+
+                <!-- BOTÓN 2: INSTALAR APP -->
+                <button id="btnInstallApp" onclick="instalarApp()" 
+                        class="bg-slate-800/90 hover:bg-slate-800 border border-slate-700 hover:border-taxiyellow-500/60 text-white py-2.5 px-2 rounded-2xl flex flex-col items-center justify-center text-center space-y-1 btn-bounce transition-all shadow-md group">
+                    <i class="fa-solid fa-download text-taxiyellow-400 text-base group-hover:scale-110 transition-transform"></i>
+                    <span class="text-[11px] font-bold leading-tight text-slate-200">Instalar App</span>
+                </button>
+
+                <!-- BOTÓN 3: COMPARTIR -->
+                <button onclick="compartirApp()" 
+                        class="bg-slate-800/90 hover:bg-slate-800 border border-slate-700 hover:border-taxiyellow-500/60 text-white py-2.5 px-2 rounded-2xl flex flex-col items-center justify-center text-center space-y-1 btn-bounce transition-all shadow-md group">
+                    <i class="fa-solid fa-border-all text-taxiyellow-400 text-base group-hover:scale-110 transition-transform"></i>
+                    <span class="text-[11px] font-bold leading-tight text-slate-200">Compartir</span>
+                </button>
+
+            </div>
         </div>
 
     </div>
 
-    <div id="paymentModal" class="fixed inset-0 bg-black/80 backdrop-blur-md z-50 flex items-end sm:items-center justify-center p-0 sm:p-4 hidden transition-opacity duration-300">
-        <div id="paymentModalContent" class="bg-taxidark-800 border border-taxidark-700 w-full max-w-md rounded-t-3xl sm:rounded-3xl p-6 space-y-5 modal-enter shadow-2xl relative max-h-[90vh] overflow-y-auto">
+    <!-- MODAL CENTRO DE PAGOS -->
+    <div id="paymentModal" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 flex items-center justify-center p-4 opacity-0 pointer-events-none transition-opacity duration-300">
+        <div class="bg-taxidark-900 border border-slate-700 w-full max-w-sm rounded-3xl p-6 shadow-2xl relative transform scale-95 transition-transform duration-300" id="paymentModalContent">
             
-            <div class="flex items-center justify-between border-b border-taxidark-700 pb-3">
-                <div class="flex items-center space-x-2">
-                    <div class="w-8 h-8 rounded-lg bg-taxiyellow-500/20 text-taxiyellow-400 flex items-center justify-center font-bold">
-                        <i class="fa-solid fa-credit-card"></i>
-                    </div>
-                    <div>
-                        <h2 class="text-lg font-extrabold text-white">Centro de Pagos</h2>
-                        <p class="text-xs text-gray-400">Selecciona el medio de pago</p>
-                    </div>
+            <button onclick="closePaymentModal()" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-slate-800 text-slate-400 hover:text-white flex items-center justify-center">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+
+            <div class="text-center space-y-2 mb-5">
+                <div class="w-12 h-12 rounded-2xl bg-taxiyellow-500/20 text-taxiyellow-400 flex items-center justify-center text-2xl mx-auto border border-taxiyellow-500/30">
+                    <i class="fa-solid fa-qrcode"></i>
                 </div>
-                <button onclick="closePaymentModal()" class="text-gray-400 hover:text-white bg-taxidark-700 w-8 h-8 rounded-full flex items-center justify-center transition-colors">
-                    <i class="fa-solid fa-xmark text-lg"></i>
-                </button>
+                <h3 class="text-lg font-black text-white">Centro de Pagos Digital</h3>
+                <p class="text-xs text-slate-400">Transfiere rápido y seguro a Sandra González</p>
             </div>
 
-            <!-- Payment Methods Grid (Nequi and Bre) -->
-            <div>
-                <span class="block text-[11px] font-bold text-gray-400 uppercase tracking-wider mb-2.5">Medios de Pago Disponibles</span>
-                <div class="grid grid-cols-2 gap-3">
-                    
-                    <!-- NEQUI -->
-                    <button onclick="selectPaymentMethod('nequi')" class="payment-method-btn bg-taxidark-900 hover:bg-taxidark-700/80 border-2 border-purple-500/30 hover:border-purple-500 p-4 rounded-2xl flex flex-col items-center justify-center transition-all group btn-bounce">
-                        <div class="w-12 h-12 rounded-xl bg-purple-950/80 text-purple-400 flex items-center justify-center font-black text-xl mb-1.5 group-hover:scale-110 transition-transform">
-                            N
-                        </div>
-                        <span class="text-xs font-bold text-white">Nequi</span>
-                        <span class="text-[10px] text-purple-300/80 mt-0.5 font-mono">311 5478513</span>
-                    </button>
-
-                    <!-- BRE -->
-                    <button onclick="selectPaymentMethod('bre')" class="payment-method-btn bg-taxidark-900 hover:bg-taxidark-700/80 border-2 border-cyan-500/30 hover:border-cyan-500 p-4 rounded-2xl flex flex-col items-center justify-center transition-all group btn-bounce">
-                        <div class="w-12 h-12 rounded-xl bg-cyan-950/80 text-cyan-400 flex items-center justify-center font-black text-xl mb-1.5 group-hover:scale-110 transition-transform">
-                            Bre
-                        </div>
-                        <span class="text-xs font-bold text-white">Bre</span>
-                        <span class="text-[10px] text-cyan-300/80 mt-0.5 font-mono">Llave Bre</span>
-                    </button>
-
-                </div>
-            </div>
-
-            <!-- DYNAMIC PAYMENT RESULT BOX -->
-            <div id="paymentResultCard" class="hidden bg-taxidark-900/90 border border-taxiyellow-500/40 rounded-2xl p-4 space-y-3">
-                <div class="flex items-center justify-between">
-                    <span id="selectedMethodBadge" class="text-xs font-extrabold uppercase px-2.5 py-1 rounded-md bg-taxiyellow-500 text-black">
-                        Método
-                    </span>
-                    <span class="text-[11px] text-emerald-400 font-bold flex items-center">
-                        <i class="fa-solid fa-circle-check mr-1"></i> ¡Copiado al portapapeles!
-                    </span>
+            <!-- Nequi / Bre Box -->
+            <div class="bg-slate-800/90 border border-slate-700 rounded-2xl p-4 space-y-3">
+                <div class="flex items-center justify-between border-b border-slate-700 pb-2">
+                    <span class="text-xs font-bold text-slate-300">Métodos aceptados:</span>
+                    <span class="text-xs font-black text-taxiyellow-400 bg-taxiyellow-500/10 px-2 py-0.5 rounded-full border border-taxiyellow-500/20">Nequi / Bre</span>
                 </div>
 
-                <div class="bg-black/60 p-3 rounded-xl border border-taxidark-700 flex items-center justify-between">
-                    <div>
-                        <span class="block text-[10px] text-gray-400">Número / Llave copiada:</span>
-                        <span id="paymentNumberDisplay" class="text-base font-mono font-extrabold text-white tracking-wider">311 5478513</span>
-                    </div>
-                    <button onclick="copyCurrentNumberManual()" class="bg-taxidark-700 hover:bg-taxidark-600 text-gray-200 text-xs px-2.5 py-1.5 rounded-lg flex items-center space-x-1 btn-bounce">
-                        <i class="fa-solid fa-copy"></i>
-                        <span>Copiar</span>
-                    </button>
-                </div>
-
-                <div class="bg-yellow-500/10 border border-yellow-500/30 rounded-xl p-3 flex items-start space-x-2.5 text-xs text-yellow-200">
-                    <i class="fa-solid fa-circle-info text-yellow-400 mt-0.5 text-sm flex-shrink-0"></i>
-                    <div>
-                        <p class="font-extrabold text-yellow-300">Abre la aplicación y pega el dato para realizar el pago.</p>
+                <div>
+                    <label class="block text-[10px] uppercase font-bold text-slate-400 mb-1">Número de cuenta / Llave:</label>
+                    <div class="flex items-center justify-between bg-slate-900 p-3 rounded-xl border border-slate-700">
+                        <span class="text-base font-black text-white tracking-widest" id="paymentNumber">311 5478513</span>
+                        <button onclick="copyPaymentNumber()" class="bg-taxiyellow-500 hover:bg-taxiyellow-400 text-slate-950 font-extrabold text-xs px-3 py-1.5 rounded-lg btn-bounce flex items-center gap-1.5 transition-colors">
+                            <i class="fa-regular fa-copy"></i>
+                            <span>Copiar</span>
+                        </button>
                     </div>
                 </div>
 
-                <a id="openAppBtn" href="#" target="_blank" class="w-full bg-white text-black hover:bg-gray-100 font-extrabold py-3 px-4 rounded-xl shadow flex items-center justify-center space-x-2 text-sm btn-bounce transition-all">
-                    <i class="fa-solid fa-arrow-up-right-from-square"></i>
-                    <span id="openAppBtnText">Abrir Aplicación</span>
+                <!-- NOTA OBLIGATORIA PEDIDA -->
+                <p class="text-[11px] text-amber-300/90 font-medium bg-amber-500/10 p-2.5 rounded-xl border border-amber-500/20 text-center">
+                    <i class="fa-solid fa-circle-info mr-1"></i>
+                    Abre la aplicación y pega el dato para realizar el pago.
+                </p>
+
+                <a href="https://nequi.com" target="_blank" rel="noopener" class="w-full bg-purple-600 hover:bg-purple-500 text-white font-bold py-2.5 rounded-xl flex items-center justify-center space-x-2 text-xs transition-colors btn-bounce">
+                    <span>Abrir Aplicación</span>
+                    <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
                 </a>
             </div>
 
+            <button onclick="closePaymentModal()" class="w-full mt-4 bg-slate-800 hover:bg-slate-700 text-slate-300 font-bold py-2.5 rounded-xl text-xs transition-colors">
+                Cerrar
+            </button>
         </div>
     </div>
 
-    <!-- MODAL DE INSTRUCCIONES DE INSTALACIÓN PARA SAFARI / iOS -->
-    <div id="iosInstallModal" class="fixed inset-0 bg-black/80 backdrop-blur-md z-50 flex items-end sm:items-center justify-center p-0 sm:p-4 hidden transition-opacity duration-300">
-        <div class="bg-taxidark-800 border border-taxidark-700 w-full max-w-md rounded-t-3xl sm:rounded-3xl p-6 space-y-4 shadow-2xl relative">
-            <div class="flex items-center justify-between border-b border-taxidark-700 pb-3">
-                <div class="flex items-center space-x-2">
-                    <i class="fa-brands fa-apple text-xl text-taxiyellow-400"></i>
-                    <h3 class="text-base font-extrabold text-white">Instalar en iPhone / iPad</h3>
-                </div>
-                <button onclick="closeIosInstallModal()" class="text-gray-400 hover:text-white bg-taxidark-700 w-7 h-7 rounded-full flex items-center justify-center">
-                    <i class="fa-solid fa-xmark"></i>
-                </button>
+    <!-- MODAL INSTALACIÓN IOS / GUÍA PWA -->
+    <div id="installGuideModal" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 flex items-center justify-center p-4 opacity-0 pointer-events-none transition-opacity duration-300">
+        <div class="bg-taxidark-900 border border-slate-700 w-full max-w-sm rounded-3xl p-6 shadow-2xl relative text-center space-y-4">
+            <div class="w-12 h-12 rounded-2xl bg-taxiyellow-500/20 text-taxiyellow-400 flex items-center justify-center text-2xl mx-auto">
+                <i class="fa-solid fa-mobile-screen-button"></i>
             </div>
-            <div class="space-y-3 text-xs text-gray-300">
-                <div class="flex items-start space-x-3 bg-taxidark-900 p-3 rounded-xl border border-taxidark-700">
-                    <span class="w-6 h-6 rounded-full bg-taxiyellow-500 text-black font-black flex items-center justify-center text-xs flex-shrink-0">1</span>
-                    <p>Toca el botón <strong class="text-white"><i class="fa-solid fa-share-from-square text-taxiyellow-400 mx-1"></i> Compartir</strong> en la barra inferior de Safari.</p>
+            <h3 class="text-lg font-black text-white">Instalar Sandra Taxi VIP</h3>
+            <p class="text-xs text-slate-300 leading-relaxed">
+                Para instalar esta aplicación en tu pantalla de inicio:
+            </p>
+            <div class="bg-slate-800 p-3 rounded-2xl text-left text-xs text-slate-300 space-y-2 border border-slate-700">
+                <div class="flex items-center gap-2">
+                    <span class="w-5 h-5 rounded-full bg-taxiyellow-500 text-slate-950 font-bold flex items-center justify-center text-[10px]">1</span>
+                    <span>Presiona el botón <strong>Compartir</strong> <i class="fa-solid fa-share-nodes text-taxiyellow-400"></i> en tu navegador.</span>
                 </div>
-                <div class="flex items-start space-x-3 bg-taxidark-900 p-3 rounded-xl border border-taxidark-700">
-                    <span class="w-6 h-6 rounded-full bg-taxiyellow-500 text-black font-black flex items-center justify-center text-xs flex-shrink-0">2</span>
-                    <p>Desplázate hacia abajo y selecciona <strong class="text-white"><i class="fa-solid fa-square-plus text-taxiyellow-400 mx-1"></i> Agregar a inicio</strong>.</p>
+                <div class="flex items-center gap-2">
+                    <span class="w-5 h-5 rounded-full bg-taxiyellow-500 text-slate-950 font-bold flex items-center justify-center text-[10px]">2</span>
+                    <span>Selecciona <strong>"Agregar a inicio"</strong> o <strong>"Instalar aplicación"</strong>.</span>
                 </div>
             </div>
-            <button onclick="closeIosInstallModal()" class="w-full bg-taxiyellow-500 text-black font-extrabold py-2.5 rounded-xl text-xs btn-bounce">
-                ¡Entendido!
+            <button onclick="closeInstallModal()" class="w-full bg-taxiyellow-500 hover:bg-taxiyellow-400 text-slate-950 font-extrabold py-2.5 rounded-xl text-xs btn-bounce">
+                Entendido
             </button>
         </div>
     </div>
 
     <!-- TOAST NOTIFICATION -->
-    <div id="toast" class="fixed top-5 left-1/2 -translate-x-1/2 z-50 bg-emerald-500 text-black font-bold text-xs px-4 py-2.5 rounded-full shadow-2xl flex items-center space-x-2 transition-all duration-300 opacity-0 pointer-events-none transform -translate-y-4">
-        <i class="fa-solid fa-check-circle text-sm"></i>
-        <span id="toastMsg">Dato copiado con éxito</span>
+    <div id="toastNotification" class="fixed top-5 left-1/2 -translate-x-1/2 bg-slate-800 text-white border border-taxiyellow-500/40 px-4 py-2.5 rounded-2xl shadow-xl z-50 flex items-center space-x-2 text-xs font-bold transition-all duration-300 translate-y-20 opacity-0 pointer-events-none">
+        <i class="fa-solid fa-circle-check text-taxiyellow-400 text-base"></i>
+        <span id="toastMessage">Acción realizada exitosamente</span>
     </div>
 
     <script>
-        // CENTRAL DRIVER CONFIGURATION
-        let driverConfig = {
-            name: "Sandra González",
-            plate: "Móvil 76",
-            phone: "3115478513",
-            photo: "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?q=80&w=400&auto=format&fit=crop",
-            paymentKeys: {
-                nequi: "3115478513",
-                bre: "3115478513"
-            },
-            appDeepLinks: {
-                nequi: { name: "Nequi", url: "https://www.nequi.com.co", scheme: "nequi://" },
-                bre: { name: "Bre", url: "https://bre.co", scheme: "bre://" }
-            }
-        };
-
-        let currentActiveNumber = "";
-        let deferredPrompt = null;
-
-        if ('serviceWorker' in navigator) {
-            window.addEventListener('load', () => {
-                const swCode = `
-                    const CACHE_NAME = 'sandra-taxi-pwa-v3';
-                    const urlsToCache = ['./', './index.html'];
-
-                    self.addEventListener('install', event => {
-                        event.waitUntil(caches.open(CACHE_NAME).then(cache => cache.addAll(urlsToCache)));
-                        self.skipWaiting();
-                    });
-
-                    self.addEventListener('activate', event => {
-                        event.waitUntil(caches.keys().then(keys => Promise.all(
-                            keys.map(key => key !== CACHE_NAME ? caches.delete(key) : null)
-                        )));
-                        self.clients.claim();
-                    });
-
-                    self.addEventListener('fetch', event => {
-                        event.respondWith(
-                            caches.match(event.request).then(response => response || fetch(event.request).catch(() => caches.match('./index.html')))
-                        );
-                    });
-                `;
-                
-                try {
-                    const blob = new Blob([swCode], { type: 'application/javascript' });
-                    const blobUrl = URL.createObjectURL(blob);
-                    navigator.serviceWorker.register(blobUrl)
-                        .then(() => console.log('Service Worker PWA Registrado'))
-                        .catch(err => console.log('SW registration fallback:', err));
-                } catch(e) {
-                    navigator.serviceWorker.register('./service-worker.js').catch(()=>{});
-                }
-            });
-        }
-
-        function downloadVCard() {
-            const vcardContent = `BEGIN:VCARD
+        // 1. LÓGICA DE GUARDAR CONTACTO (VCF DYNAMIC GENERATOR)
+        function guardarContacto() {
+            const vcardData = `BEGIN:VCARD
 VERSION:3.0
-FN:${driverConfig.name} - Taxi VIP ${driverConfig.plate}
+FN:Sandra González - Taxi VIP Móvil 76
 N:González;Sandra;;;
-ORG:Taxi VIP Oficial - ${driverConfig.plate}
-TITLE:Conductora Profesional VIP
-TEL;TYPE=CELL,VOICE:${driverConfig.phone}
-TEL;TYPE=WORK,MSG:${driverConfig.phone}
-NOTE:Servicio de Taxi VIP Urbano e Intermunicipal. Nequi/Bre: ${driverConfig.paymentKeys.nequi}
+ORG:Taxi VIP Móvil 76
+TITLE:Conductora VIP 24/7
+TEL;TYPE=CELL,VOICE:+573115478513
+NOTE:Servicio de Taxi VIP y Ejecutivo 24 Horas - Sandra González Móvil 76
 END:VCARD`;
 
-            const blob = new Blob([vcardContent], { type: 'text/vcard;charset=utf-8;' });
-            const url = URL.createObjectURL(blob);
-            const link = document.createElement('a');
-            link.href = url;
-            link.setAttribute('download', `${driverConfig.name.replace(/\s+/g, '_')}_Taxi_${driverConfig.plate.replace(/\s+/g, '_')}.vcf`);
-            document.body.appendChild(link);
-            link.click();
-            document.body.removeChild(link);
-            setTimeout(() => URL.revokeObjectURL(url), 1000);
-            showToast("¡Contacto descargado para guardar!");
+            const blob = new Blob([vcardData], { type: 'text/vcard;charset=utf-8' });
+            const url = window.URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.style.display = 'none';
+            a.href = url;
+            a.download = 'Sandra_Gonzalez_Taxi_VIP.vcf';
+            document.body.appendChild(a);
+            a.click();
+            window.URL.revokeObjectURL(url);
+            document.body.removeChild(a);
+            
+            showToast('Contacto descargado. Ábrelo para guardarlo en tu agenda.');
         }
 
-        window.addEventListener('beforeinstallprompt', (e) => {
-            e.preventDefault();
-            deferredPrompt = e;
-            const banner = document.getElementById('pwaInstallBanner');
-            if (banner) banner.classList.remove('hidden');
-        });
-
-        function triggerPwaInstall() {
-            if (deferredPrompt) {
-                deferredPrompt.prompt();
-                deferredPrompt.userChoice.then((choiceResult) => {
-                    if (choiceResult.outcome === 'accepted') {
-                        showToast("¡Gracias por instalar la App!");
-                    }
-                    deferredPrompt = null;
-                    const banner = document.getElementById('pwaInstallBanner');
-                    if (banner) banner.classList.add('hidden');
-                });
-            } else {
-                const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) && !window.MSStream;
-                if (isIOS) {
-                    document.getElementById('iosInstallModal').classList.remove('hidden');
-                } else {
-                    showToast("En tu navegador: Toca 'Instalar Aplicación' o 'Añadir a pantalla de inicio'");
-                }
-            }
-        }
-
-        function closeIosInstallModal() {
-            document.getElementById('iosInstallModal').classList.add('hidden');
-        }
-
-        window.addEventListener('appinstalled', () => {
-            const banner = document.getElementById('pwaInstallBanner');
-            if (banner) banner.classList.add('hidden');
-            showToast("¡Aplicación instalada con éxito!");
-        });
-
-        function shareApp() {
+        // 2. LÓGICA DE COMPARTIR APP
+        async function compartirApp() {
             const shareData = {
-                title: `${driverConfig.name} - Taxi VIP ${driverConfig.plate}`,
-                text: `Tarjeta Digital y Centro de Pagos de ${driverConfig.name} (${driverConfig.plate})`,
+                title: 'Sandra González | Taxi VIP Móvil 76',
+                text: '¡Pide tu taxi VIP de forma rápida y segura con Sandra González (Móvil 76)!',
                 url: window.location.href
             };
 
             if (navigator.share) {
-                navigator.share(shareData).catch(() => {});
+                try {
+                    await navigator.share(shareData);
+                } catch (err) {
+                    if (err.name !== 'AbortError') {
+                        copiarEnlaceDirecto();
+                    }
+                }
             } else {
-                copyToClipboard(window.location.href);
-                showToast("¡Enlace de tarjeta copiado!");
+                copiarEnlaceDirecto();
             }
         }
 
+        function copiarEnlaceDirecto() {
+            const dummy = document.createElement('input');
+            document.body.appendChild(dummy);
+            dummy.value = window.location.href;
+            dummy.select();
+            document.execCommand('copy');
+            document.body.removeChild(dummy);
+            showToast('¡Enlace copiado al portapapeles!');
+        }
+
+        // 3. LÓGICA DE INSTALAR APP (PWA PROMPT)
+        let deferredPrompt = null;
+
+        window.addEventListener('beforeinstallprompt', (e) => {
+            e.preventDefault();
+            deferredPrompt = e;
+            const btn = document.getElementById('btnInstallApp');
+            if (btn) {
+                btn.classList.add('border-taxiyellow-500', 'animate-pulse');
+            }
+        });
+
+        function instalarApp() {
+            if (deferredPrompt) {
+                deferredPrompt.prompt();
+                deferredPrompt.userChoice.then((choiceResult) => {
+                    if (choiceResult.outcome === 'accepted') {
+                        showToast('¡Gracias por instalar la App!');
+                    }
+                    deferredPrompt = null;
+                });
+            } else {
+                openInstallModal();
+            }
+        }
+
+        function openInstallModal() {
+            const modal = document.getElementById('installGuideModal');
+            modal.classList.remove('opacity-0', 'pointer-events-none');
+        }
+
+        function closeInstallModal() {
+            const modal = document.getElementById('installGuideModal');
+            modal.classList.add('opacity-0', 'pointer-events-none');
+        }
+
+        // 4. LÓGICA CENTRO DE PAGOS & MODAL
         function openPaymentModal() {
             const modal = document.getElementById('paymentModal');
-            const modalContent = document.getElementById('paymentModalContent');
-            modal.classList.remove('hidden');
-            setTimeout(() => modalContent.classList.add('modal-active'), 10);
+            const content = document.getElementById('paymentModalContent');
+            modal.classList.remove('opacity-0', 'pointer-events-none');
+            content.classList.remove('scale-95');
+            content.classList.add('scale-100');
         }
 
         function closePaymentModal() {
             const modal = document.getElementById('paymentModal');
-            const modalContent = document.getElementById('paymentModalContent');
-            modalContent.classList.remove('modal-active');
-            setTimeout(() => modal.classList.add('hidden'), 200);
+            const content = document.getElementById('paymentModalContent');
+            content.classList.remove('scale-100');
+            content.classList.add('scale-95');
+            modal.classList.add('opacity-0', 'pointer-events-none');
         }
 
-        function selectPaymentMethod(methodKey) {
-            const number = driverConfig.paymentKeys[methodKey];
-            currentActiveNumber = number;
-            if (!number) return;
-
-            copyToClipboard(number);
-
-            const resultCard = document.getElementById('paymentResultCard');
-            const badge = document.getElementById('selectedMethodBadge');
-            const display = document.getElementById('paymentNumberDisplay');
-            const openAppBtn = document.getElementById('openAppBtn');
-            const openAppBtnText = document.getElementById('openAppBtnText');
-
-            const appInfo = driverConfig.appDeepLinks[methodKey];
-
-            badge.innerText = appInfo ? appInfo.name : methodKey;
-            display.innerText = formatNumber(number);
-
-            openAppBtnText.innerText = `Abrir ${appInfo.name}`;
-            openAppBtn.onclick = function(e) {
-                e.preventDefault();
-                openPaymentApp(appInfo.scheme, appInfo.url);
-            };
-
-            resultCard.classList.remove('hidden');
-            showToast(`¡Dato de ${appInfo.name} copiado al portapapeles!`);
+        function copyPaymentNumber() {
+            const number = "3115478513";
+            const dummy = document.createElement('input');
+            document.body.appendChild(dummy);
+            dummy.value = number;
+            dummy.select();
+            document.execCommand('copy');
+            document.body.removeChild(dummy);
+            showToast('Número 311 5478513 copiado');
         }
 
-        function copyCurrentNumberManual() {
-            if (currentActiveNumber) {
-                copyToClipboard(currentActiveNumber);
-                showToast("¡Dato copiado al portapapeles!");
+        // TOAST NOTIFICATION HELPER
+        function showToast(message) {
+            const toast = document.getElementById('toastNotification');
+            const toastMsg = document.getElementById('toastMessage');
+            if (toast && toastMsg) {
+                toastMsg.innerText = message;
+                toast.classList.remove('translate-y-20', 'opacity-0', 'pointer-events-none');
+                toast.classList.add('translate-y-0', 'opacity-100');
+                setTimeout(() => {
+                    toast.classList.remove('translate-y-0', 'opacity-100');
+                    toast.classList.add('translate-y-20', 'opacity-0', 'pointer-events-none');
+                }, 3500);
             }
         }
 
-        function copyToClipboard(text) {
-            if (navigator.clipboard && window.isSecureContext) {
-                navigator.clipboard.writeText(text).catch(() => fallbackCopyTextToClipboard(text));
-            } else {
-                fallbackCopyTextToClipboard(text);
-            }
+        // SERVICE WORKER INLINE REGISTRATION FOR FULL PWA OFFLINE CAPABILITY
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                const swCode = `
+                    const CACHE_NAME = 'sandra-taxi-pwa-v1';
+                    self.addEventListener('install', e => e.waitUntil(self.skipWaiting()));
+                    self.addEventListener('activate', e => e.waitUntil(self.clients.claim()));
+                    self.addEventListener('fetch', e => {
+                        e.respondWith(fetch(e.request).catch(() => caches.match(e.request)));
+                    });
+                `;
+                const blob = new Blob([swCode], { type: 'application/javascript' });
+                const swUrl = URL.createObjectURL(blob);
+                navigator.serviceWorker.register(swUrl).catch(err => console.log('SW error', err));
+            });
         }
-
-        function fallbackCopyTextToClipboard(text) {
-            const textArea = document.createElement("textarea");
-            textArea.value = text;
-            textArea.style.top = "0";
-            textArea.style.left = "0";
-            textArea.style.position = "fixed";
-            document.body.appendChild(textArea);
-            textArea.focus();
-            textArea.select();
-            try {
-                document.execCommand('copy');
-            } catch (err) {
-                console.error('Error al copiar:', err);
-            }
-            document.body.removeChild(textArea);
-        }
-
-        function openPaymentApp(scheme, webUrl) {
-            const start = Date.now();
-            window.location.href = scheme;
-            
-            setTimeout(() => {
-                if (Date.now() - start < 2000) {
-                    window.open(webUrl, '_blank');
-                }
-            }, 1200);
-        }
-
-        function showToast(msg) {
-            const toast = document.getElementById('toast');
-            const toastMsg = document.getElementById('toastMsg');
-            toastMsg.innerText = msg;
-            toast.classList.remove('opacity-0', 'pointer-events-none', '-translate-y-4');
-            toast.classList.add('opacity-100', 'translate-y-0');
-
-            setTimeout(() => {
-                toast.classList.remove('opacity-100', 'translate-y-0');
-                toast.classList.add('opacity-0', 'pointer-events-none', '-translate-y-4');
-            }, 3000);
-        }
-
-        function formatNumber(num) {
-            if (num.length === 10) {
-                return num.replace(/(\d{3})(\d{3})(\d{4})/, '$1 $2 $3');
-            }
-            return num;
-        }
-
-        window.onclick = function(e) {
-            const payModal = document.getElementById('paymentModal');
-            if (e.target === payModal) {
-                closePaymentModal();
-            }
-        };
     </script>
 </body>
 </html>
